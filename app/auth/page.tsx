@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { supabase } from '../../utils/supabase'
 
 export default function AuthPage() {
+  const router = useRouter()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [isLogin, setIsLogin] = useState(true)
@@ -14,23 +15,18 @@ export default function AuthPage() {
   const handleAuth = async () => {
     setLoading(true)
     setMessage('')
-
     if (isLogin) {
       const { error } = await supabase.auth.signInWithPassword({ email, password })
       if (error) setMessage(error.message)
       else router.push('/dashboard')
     } else {
-      const { error } = await supabase.auth.signUp({ 
-  email, 
-  password
-})
+      const { error } = await supabase.auth.signUp({ email, password })
       if (error) setMessage(error.message)
-      else setMessage('Account created! Check your email to confirm.')
+      else setMessage('Account created! You can now sign in.')
     }
-
     setLoading(false)
   }
-const router = useRouter()
+
   return (
     <main style={{
       minHeight: '100vh',
@@ -48,7 +44,18 @@ const router = useRouter()
         width: '100%',
         maxWidth: '400px'
       }}>
-        <div style={{ marginBottom: '32px' }}>
+
+        {/* LOGO */}
+        <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+          <svg width="130" height="36" viewBox="0 0 130 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="8" cy="8" r="5" fill="#4a7cff"/>
+            <rect x="11" y="6" width="6" height="20" rx="3" fill="#4a7cff" transform="rotate(-15 11 6)"/>
+            <text x="36" y="25" fontFamily="system-ui, -apple-system, sans-serif" fontSize="22" fontWeight="600" fill="#edf0f5" letterSpacing="-0.5">Vigil</text>
+          </svg>
+        </div>
+
+        {/* HEADER */}
+        <div style={{ marginBottom: '28px' }}>
           <h1 style={{
             color: '#edf0f5',
             fontSize: '24px',
@@ -62,6 +69,7 @@ const router = useRouter()
           </p>
         </div>
 
+        {/* FORM */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div>
             <label style={{ color: '#7c8592', fontSize: '13px', display: 'block', marginBottom: '6px' }}>
