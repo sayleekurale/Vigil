@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '../../utils/supabase'
@@ -46,12 +47,9 @@ export default function AuthPage() {
       }}>
 
         {/* LOGO */}
-        <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-          <svg width="130" height="36" viewBox="0 0 130 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="8" cy="8" r="5" fill="#4a7cff"/>
-            <rect x="11" y="6" width="6" height="20" rx="3" fill="#4a7cff" transform="rotate(-15 11 6)"/>
-            <text x="36" y="25" fontFamily="system-ui, -apple-system, sans-serif" fontSize="22" fontWeight="600" fill="#edf0f5" letterSpacing="-0.5">Vigil</text>
-          </svg>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', marginBottom: '32px' }}>
+          <Image src="/logo-full.png" alt="" width={88} height={79} style={{ height: '34px', width: 'auto' }} />
+          <span style={{ fontSize: '26px', fontWeight: '700', color: '#ffffff', letterSpacing: '-0.03em', fontFamily: 'Inter, system-ui, sans-serif' }}>Vigil</span>
         </div>
 
         {/* HEADER */}
