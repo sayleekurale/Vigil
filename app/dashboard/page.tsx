@@ -1,5 +1,5 @@
 'use client'
-
+import Image from 'next/image'
 import CSVUpload from '../components/CSVUpload'
 import { useEffect, useState, useRef, useCallback } from 'react'
 import { supabase } from '../../utils/supabase'
