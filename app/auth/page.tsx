@@ -47,9 +47,8 @@ export default function AuthPage() {
       }}>
 
         {/* LOGO */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', marginBottom: '32px' }}>
-          <Image src="/logo-full.png" alt="" width={88} height={79} style={{ height: '34px', width: 'auto' }} />
-          <span style={{ fontSize: '26px', fontWeight: '700', color: '#ffffff', letterSpacing: '-0.03em', fontFamily: 'Inter, system-ui, sans-serif' }}>Vigil</span>
+        <div style={{ textAlign: 'center', marginBottom: '32px' }}>
+          <Image src="/logo-full.png" alt="Vigil" width={720} height={254} priority style={{ width: '172px', height: 'auto' }} />
         </div>
 
         {/* HEADER */}
