@@ -606,28 +606,54 @@ export default function Dashboard() {
   />
 </div>}
           {/* ══ REPORTS ══ */}
-          {activeTab === 'reports' && <div style={{ maxWidth: '680px', animation: 'fadeIn 0.4s ease' }}>
-            <div id="r1" ref={reg} className={`reveal${vis('r1') ? ' on' : ''}`} style={{ background: 'rgba(13,19,35,0.8)', border: '1px solid rgba(99,157,255,0.1)', borderRadius: '18px', padding: '30px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-                <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#4a7cff', animation: 'pulse 2s infinite' }}></div>
-                <span style={{ fontSize: '10px', color: '#60a5fa', fontWeight: '600', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Automated weekly digest</span>
-              </div>
-              <div style={{ fontSize: '18px', fontWeight: '700', color: '#f0f4ff', letterSpacing: '-0.03em', marginBottom: '8px' }}>Weekly email report</div>
-              <div style={{ fontSize: '13px', color: 'rgba(148,183,255,0.4)', marginBottom: '24px', lineHeight: '1.6', fontWeight: '300' }}>Every Monday at 9am — top at-risk users, MRR at risk, and suggested actions. Sent to <span style={{ color: '#60a5fa', fontWeight: '500' }}>{user?.email}</span></div>
-              <div style={{ background: 'rgba(8,13,26,0.6)', borderRadius: '12px', padding: '18px', marginBottom: '20px', border: '1px solid rgba(99,157,255,0.07)' }}>
-                <div style={{ fontSize: '9px', color: 'rgba(148,183,255,0.25)', letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: '600', marginBottom: '10px' }}>Preview — this week</div>
-                <div style={{ fontSize: '14px', fontWeight: '700', color: '#f0f4ff', marginBottom: '10px', letterSpacing: '-0.02em' }}>Vigil Weekly — {atRiskCount} user{atRiskCount !== 1 ? 's' : ''} need your attention</div>
-                <div style={{ fontSize: '13px', color: 'rgba(148,183,255,0.35)', lineHeight: '1.9', fontWeight: '300' }}>
-                  Health: <span style={{ color: '#4ade80', fontWeight: '500' }}>{health}/100</span> · MRR at risk: <span style={{ color: '#f87171', fontWeight: '500' }}>${totalMRR}/mo</span> · Critical: <span style={{ color: '#f87171', fontWeight: '500' }}>{critCount}</span>
-                  <br/>
-                  {trackedUsers.slice(0, 3).map((u, i) => <div key={i}>#{i + 1} {u.customer_email} — <span style={{ color: rc(u.risk_score), fontWeight: '500' }}>{u.risk_score}%</span></div>)}
-                </div>
-              </div>
-              <button className="btn-blue" style={{ background: 'linear-gradient(135deg, #4a7cff, #6d4fff)', border: 'none', color: '#fff', padding: '11px 26px', borderRadius: '10px', fontSize: '14px', fontWeight: '600', cursor: 'pointer', fontFamily: 'inherit', boxShadow: '0 4px 16px rgba(74,124,255,0.25)' }}>
-                Enable weekly reports
-              </button>
-            </div>
-          </div>}
+{activeTab === 'reports' && <div style={{ maxWidth: '680px', animation: 'fadeIn 0.4s ease' }}>
+  <div id="r1" ref={reg} className={`reveal${vis('r1') ? ' on' : ''}`} style={{ background: 'rgba(13,19,35,0.8)', border: '1px solid rgba(99,157,255,0.1)', borderRadius: '18px', padding: '30px' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
+      <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#4a7cff', animation: 'pulse 2s infinite' }}></div>
+      <span style={{ fontSize: '10px', color: '#60a5fa', fontWeight: '600', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Automated weekly digest</span>
+    </div>
+    <div style={{ fontSize: '18px', fontWeight: '700', color: '#f0f4ff', letterSpacing: '-0.03em', marginBottom: '8px' }}>Weekly email report</div>
+    <div style={{ fontSize: '13px', color: 'rgba(148,183,255,0.4)', marginBottom: '24px', lineHeight: '1.6', fontWeight: '300' }}>Every Monday at 9am — top at-risk users, MRR at risk, and suggested actions. Sent to <span style={{ color: '#60a5fa', fontWeight: '500' }}>{user?.email}</span></div>
+    <div style={{ background: 'rgba(8,13,26,0.6)', borderRadius: '12px', padding: '18px', marginBottom: '20px', border: '1px solid rgba(99,157,255,0.07)' }}>
+      <div style={{ fontSize: '9px', color: 'rgba(148,183,255,0.25)', letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: '600', marginBottom: '10px' }}>Preview — this week</div>
+      <div style={{ fontSize: '14px', fontWeight: '700', color: '#f0f4ff', marginBottom: '10px', letterSpacing: '-0.02em' }}>Vigil Weekly — {atRiskCount} user{atRiskCount !== 1 ? 's' : ''} need your attention</div>
+      <div style={{ fontSize: '13px', color: 'rgba(148,183,255,0.35)', lineHeight: '1.9', fontWeight: '300' }}>
+        Health: <span style={{ color: '#4ade80', fontWeight: '500' }}>{health}/100</span> · MRR at risk: <span style={{ color: '#f87171', fontWeight: '500' }}>${totalMRR}/mo</span> · Critical: <span style={{ color: '#f87171', fontWeight: '500' }}>{critCount}</span>
+        <br/>
+        {trackedUsers.slice(0, 3).map((u, i) => <div key={i}>#{i + 1} {u.customer_email} — <span style={{ color: rc(u.risk_score), fontWeight: '500' }}>{u.risk_score}%</span></div>)}
+      </div>
+    </div>
+    <button
+      className="btn-blue"
+      onClick={async () => {
+        const btn = document.getElementById('report-btn')
+        if (btn) btn.innerText = 'Sending...'
+        try {
+          const res = await fetch('/api/send-report', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userId: user?.id, userEmail: user?.email })
+          })
+          const data = await res.json()
+          if (data.success) {
+            if (btn) btn.innerText = '✓ Report sent!'
+            setTimeout(() => { if (btn) btn.innerText = 'Send report now' }, 3000)
+          } else {
+            if (btn) btn.innerText = 'Failed — try again'
+            setTimeout(() => { if (btn) btn.innerText = 'Send report now' }, 3000)
+          }
+        } catch (e) {
+          if (btn) btn.innerText = 'Failed — try again'
+          setTimeout(() => { if (btn) btn.innerText = 'Send report now' }, 3000)
+        }
+      }}
+      id="report-btn"
+      style={{ background: 'linear-gradient(135deg, #4a7cff, #6d4fff)', border: 'none', color: '#fff', padding: '11px 26px', borderRadius: '10px', fontSize: '14px', fontWeight: '600', cursor: 'pointer', fontFamily: 'inherit', boxShadow: '0 4px 16px rgba(74,124,255,0.25)' }}
+    >
+      Send report now
+    </button>
+  </div>
+</div>}
 
         </div>
       </div>
