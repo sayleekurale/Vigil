@@ -7,8 +7,7 @@ import { supabase } from '../../utils/supabase'
 import { useRouter } from 'next/navigation'
 import {
   AreaChart, Area, BarChart, Bar, LineChart, Line,
-  XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Sparkline
-} from 'recharts'
+  XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer} from 'recharts'
 
 export default function Dashboard() {
   const router = useRouter()
